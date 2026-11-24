@@ -1,0 +1,126 @@
+\section{Setting}\label{sec:Setting}
+
+For a mean function $m$ and a kernel function $k$ on the index set $\R^d$, consider a GP prior $\tilde Z \sim \mathcal{N}(m,k)$. Let $U$ be the RKHS corresponding to $k$. Assume $m \in U$. Consider a continuously differentiable family of observables $f \colon \R^d \to U^\ast$, where $U^\ast$ is the functional analytic dual to $U$. 
+Consider noisy positions $\boldsymbol{y}^\ast= (y_1^\ast, \ldots, y_n^\ast) \in \R^{nd}$ for the observations.
+Let $\boldsymbol{\eps} = (\eps_1,\ldots,\eps_n) \sim \mathcal{N}(\mathbf{0},\Sigma_{\boldsymbol{\eps}})$ model the error vector for $y_1^\ast, \ldots, y_n^\ast$.
+Moreover, consider noisy observation values $z_1^\ast, \ldots, z_n^\ast \in \R$ and let $\boldsymbol{\eta} = (\eta_1,\ldots,\eta_n) \sim \mathcal{N}(\mathbf{0},\Sigma_{\boldsymbol{\eta}})$ model the error vector for $\mathbf{z}^\ast = (z_1^\ast, \ldots, z_n^\ast)$.
+We consider the observations\footnote{Realisations of Gaussian Processes almost surely do not lie in the RKHS $U$, if $\dim U=\infty$, (the Kallianpur 0-1 law \cite{Kallianpur1970}). The Loève isometry can be used to define evaluations of functionals in $U^\ast$ on sample paths of GPs \cite{kanagawa2018gaussianprocesseskernelmethods}. Another approach is to consider bounded functionals on a quadratic separable Banach space $\mathcal B$ and to construct a Gaussian measure $\mathcal B$ \cite{Owhadi_Scovel_2019,chen2021solving,Chen2024}.} 
+\begin{equation}
+	\label{eq:Observations}
+	f(y_i^\ast - \eps_i)(\tilde Z) = z_i^\ast - \eta_i \qquad (i=1,\ldots,n).
+\end{equation}
+
+We impose the following assumption on the observations that is automatically fulfilled when $\Sigma_{\boldsymbol{\eta}}$ is symmetric positive definite.
+\begin{assumption}\label{ass:assumption}
+%\begin{enumerate}
+
+For almost all $\mathbf{x}=(x_1,\ldots,x_n) \in (\R^d)^n$ and for $\mathbf{x} = \mathbf{y^\ast}$, the matrix
+\[
+\Sigma_{WW}(\mathbf x) = \left(\left\langle f(x_i),f(x_k) \right\rangle_{U^\ast}\right)_{i,k} + \Sigma_{\boldsymbol{\eta}} \in \R^{n \times n}
+\]
+is symmetric positive definite and the smallest eigenvalue of $\Sigma_{WW}(\mathbf x)$ bounded below by $\delta$ for some $\mathbf{x}$-independent $\delta>0$. 
+
+\end{assumption}
+
+
+The prior GP $\tilde Z$, the random vector $\boldsymbol{\eps}$, and the random vector $\boldsymbol{\eta}$ are stochastically independent.
+The conditional stochastic process (see \cref{prop:mathringZMoments} for existence)
+%(assuming the marginal likelihood of the observation \eqref{eq:Observations} exists)
+\begin{equation}\label{eq:defZRing}
+\mathring{Z}(y) = \tilde Z(y) \mid \{ f(y_i^\ast - \eps_i)(\tilde Z) =  z_i^\ast - \eta_i \}_{i=1}^n
+\end{equation}
+is non-Gaussian and not conveniently computationally tractable, the conditions are approximated by expanding $f$ around $y_i^\ast$ and truncated at linear order in $\eps_i$. This yields the process
+\begin{equation}\label{eq:defZ}
+Z(y) = \tilde Z(y) \mid \{ f(y_i^\ast)(\tilde Z) - \eps_i^\top \nabla f(y_i^\ast)(\tilde Z) - z_i^\ast + \eta_i= 0 \}_{i=1}^n.
+\end{equation}
+Here $\eps_i^\top \nabla f(y_i^\ast) = D f(y_i^\ast)[\eps_i]$ denotes the Fréchet derivative of $f$ at $y_i^\ast$ along $\eps_i$. In other words, for the unit vectors $t_1,\ldots,t_d \in \R^d$ 
+\[
+\nabla f(y_i^\ast) = \begin{pmatrix}
+	D f(y_i^\ast)[t_1], & \ldots, & D f(y_i^\ast)[t_d]
+\end{pmatrix}^\top \in (U^\ast)^d.
+\]
+The non-linear coupling of the random variables $\eps_i$ and $\tilde Z$ causes the posterior $Z$ to be non-Gaussian and is still not computationally tractable.
+%(If $d=1$, $f'(y_i^\ast)[\eps_i](\tilde{Z})$ can be understood as the product of the random variables $f'(y_i^\ast)(\tilde{Z})$ and $\eps_i$.)
+To obtain a GP instead, the idea is to replace $\tilde Z$ in $\nabla f(y_i^\ast)(\tilde Z)$ by the posterior mean of the GP, effectively ignoring the variance of the derivative observations and their covariances with the process: in other words, we consider a GP $S$ that fulfils 
+\begin{equation}\label{eq:SDef}
+S(y) = \tilde Z(y) \mid \{ f(y_i^\ast)(\tilde Z) - \eps_i^\top \nabla f(y_i^\ast)(\mathbb E[S]) - z_i^\ast + \eta_i = 0 \}_{i=1}^n.
+\end{equation}
+The formula \eqref{eq:SDef} is not directly computable since the conditions reference the posterior process. We will discuss the existence of $S$ and compare $Z$ and $S$ later in the context of computing approximations to $S$.
+
+\section{Statement of the main theorem}
+
+\subsection{Definitions}
+
+Consider the Gaussian random vector
+\[\mathbf{A} = (f(y_1^\ast)(\tilde Z)- z_1^\ast + \eta_1, \ldots, f(y_n^\ast)(\tilde Z)- z_n^\ast + \eta_n)^\top\]
+with mean and covariance matrix
+\[\mathbf{a} = \mathbb{E}[\mathbf A] = (f(y_1^\ast)(m)- z_1^\ast, \ldots, f(y_n^\ast)(m)- z_n^\ast)^\top, 
+\quad
+\Sigma_{\mathbf{A}\mathbf{A}} := \Sigma_{WW}(\mathbf{y}^\ast)\]
+with $\mathbf y^\ast = (y_1^\ast,\ldots,y_n^\ast)$ and $\Sigma_{WW}$ from \cref{ass:assumption}. 
+The covariance matrix $\Sigma_{\mathbf{A}\mathbf{A}}$ is symmetric positive definite by \cref{ass:assumption}.
+
+%The matrix $\Sigma_{\mathbf{A}\mathbf{A}} \in \R^{n \times n}$ has entries
+%\begin{equation}\label{eq:SigmaAA}
+%(\Sigma_{\mathbf{A}\mathbf{A}})_{ij} = f(y_i^\ast)_{[1]} f(y_j^\ast)_{[2]}(k(\cdot,\cdot)) + (\Sigma_{\boldsymbol{\eta}})_{ij},
+%\end{equation}
+%where $f(y^\ast)_{[i]}$ denotes an application of $f(y^\ast)$ to a multi-input function w.r.t.\ the input $i$, i.e.
+%\[
+%f(y_i^\ast)_{[1]} f(y_k^\ast)_{[2]}(k(\cdot,\cdot))
+%= f(y_i^\ast) \left(y \mapsto f(y_k^\ast)(y' \mapsto k(y,y')) \right).
+%\]
+To a block vector $\boldsymbol{b} = \begin{pmatrix}
+	b_1^\top, & \ldots & b_n^\top
+\end{pmatrix}^\top \in (\R^d)^n \cong \R^{nd}$
+we consider the block-diagonal matrix $B(\boldsymbol{b})$ with row vectors as block elements:
+\[B(\boldsymbol{b}) =\begin{pmatrix}
+	b_1^\top & \\
+	& b_2^\top & \\
+	&  & \ddots \\
+	&  & & b_n^\top 
+\end{pmatrix} \in (\R^d)^{n\times n} \cong \R^{n \times nd}.\]
+
+
+Also define the vector of linear functionals 
+\[\mathbf{f}' = (\nabla f(y_1^\ast)(\cdot), \ldots, \nabla f(y_n^\ast)(\cdot))^\top \in ((U^\ast)^d)^n \cong (U^\ast)^{dn}\]
+and the block matrix $\mathbf{K}' \in \R^{nd \times n}$ with the following column vectors block elements
+\begin{equation}\label{eq:DefKDash}
+	K'_{ik} = \nabla f(y_i^\ast)_{[1]} f(y_k^\ast)_{[2]}(k(\cdot,\cdot)) \in \R^{d\times 1}
+\end{equation}
+The bracketed subscripts denote on which input argument a functional is acting, i.e.
+\[
+K'_{ik} = \nabla f(y_i^\ast)_{[1]} f(y_k^\ast)_{[2]}(k(\cdot,\cdot))
+= \nabla f(y_i^\ast)_{[1]} (y \mapsto f(y_k^\ast)_{[2]}(y'\mapsto (k(y,y')))).
+\]
+Moreover, define
+\[\mathbf{c}\colon \R^d \to \R^n \quad \text{with\, components}\quad c_i(y)= f(y_i^\ast)_{[1]}(k(\cdot,y)).\]
+
+\subsection{Main theorem}
+
+\begin{theorem}\label{thm:MAIN} Assume that the following recursive sequence in $\R^{nd}$ converges to $\boldsymbol{b}^{[\infty]}$: % = \begin{pmatrix} b_1^{[\infty]}, & \ldots & b_n^{[\infty]}$:
+	\begin{equation}\label{eq:bSequenceThm}
+	\boldsymbol{b}^{[-1]} = 0, \qquad 
+	\boldsymbol{b}^{[j+1]} = \boldsymbol{f}'(m) - \boldsymbol{K}' \left(\Sigma_{\boldsymbol{A}\boldsymbol{A}} + B(\boldsymbol{b}^{[j]}) \Sigma_{\boldsymbol{\eps}} B(\boldsymbol{b}^{[j]})^\top\right)^{-1} \boldsymbol{a}, \quad j \ge -1.
+	\end{equation}
+	
+Then a GP $S \sim \mathcal{N}(m^{[\infty]},k^{[\infty]})$ with
+\[S(y) = \tilde Z(y) \mid \{ f(y_i^\ast)(\tilde Z) - \eps_i^\top \nabla f(y_i^\ast)(\mathbb E[S]) - z_i^\ast + \eta_i = 0 \}_{i=1}^n \]
+exists and
+\begin{equation}\label{eq:SDistributionThm}
+	\begin{split}
+		m^{[\infty]}	&= m - \boldsymbol{c}(\cdot)^\top \left(\Sigma_{\boldsymbol{A}\boldsymbol{A}} + B(\boldsymbol{b}^{[\infty]}) \Sigma_{\boldsymbol{\eps}} (B(\boldsymbol{b}^{[\infty]})^\top\right)^{-1} \boldsymbol{a}\\
+		k^{[\infty]}(y,y') &= 
+		k(y,y') - \boldsymbol{c}(y)^\top \left(\Sigma_{\boldsymbol{A}\boldsymbol{A}} + B(\boldsymbol{b}^{[\infty]}) \Sigma_{\boldsymbol{\eps}}B(\boldsymbol{b}^{[\infty]})^\top\right)^{-1} \boldsymbol{c}(y').
+	\end{split}
+\end{equation} 
+	
+\end{theorem}
+
+\begin{remark}
+When $f(y)(\cdot) = \mathrm{eval}_y(\cdot) \in U^\ast$ denotes the evaluation functional at $y \in \R^d$, then $S$ of \cref{thm:MAIN} solves the GP interpolation problem for noisy point evaluations at noisy input locations. This is the problem setting that McHutchon and Rasmussen considered in \cite{McHutchonNIPS2011,McHutchonThesis}.
+\end{remark}
+
+\begin{remark}
+%$\Sigma_{\boldsymbol{A}} = 0$ in \eqref{eq:SDistributionThm} recovers standard formulas for Gaussian process regression.
+For $j=-1$, $B(\boldsymbol{b}^{[-1]}) =0$, such that $m^{[-1]}$, $k^{[-1]}$ of \eqref{eq:SDistributionThm} recover standard formulas for Gaussian process regression, where input noise is ignored.
+\end{remark}

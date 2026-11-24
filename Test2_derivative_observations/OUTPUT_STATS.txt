@@ -1,0 +1,5 @@
+Comparison on y_test ∈ [-4, 4] (reference: MCMC Z̊; truth: sin)
+method           RMSE mean–MC     max |Δσ|  mean KL(MC‖·)   RMSE vs sin  2σ coverage
+MCMC Z̊             0.0000e+00   0.0000e+00     0.0000e+00    2.9355e-01        0.950
+NIGP S             4.3989e-02   8.2578e-02     7.3767e-02    3.1973e-01        0.867
+Standard GP        5.2371e-02   1.3007e-01     4.6140e-01    3.2829e-01        0.575

@@ -1,0 +1,10 @@
+method           RMSE mean-MC        max|Δσ|        KL(Z̊‖·)    RMSE vs sin  2σ coverage
+Z̊ (MCMC)           0.0000e+00     0.0000e+00     0.0000e+00     2.3156e-01        1.000
+NIGP (S)           2.6581e-02     4.0617e-02     3.0573e-02     2.1613e-01        1.000
+Standard GP        3.9521e-02     1.0933e-01     6.2168e-01     2.2908e-01        0.958
+(MC = MCMC moments of Z̊; KL = mean over y_test of KL(Z̊ ‖ method) of Gaussian marginals; coverage = fraction of the 120 test points with |sin(y) − μ(y)| ≤ 2σ(y); all on y_test ∈ [-4.0, 4.0])
+
+LaTeX rows:
+        $\mathring{Z}$ & $0$ & $0$ & $0$ & $2.316 \times 10^{-1}$ & $1.000$ \\
+        NIGP $S$ & $2.658 \times 10^{-2}$ & $4.062 \times 10^{-2}$ & $3.057 \times 10^{-2}$ & $2.161 \times 10^{-1}$ & $1.000$ \\
+        GP & $3.952 \times 10^{-2}$ & $1.093 \times 10^{-1}$ & $6.217 \times 10^{-1}$ & $2.291 \times 10^{-1}$ & $0.958$ \\
