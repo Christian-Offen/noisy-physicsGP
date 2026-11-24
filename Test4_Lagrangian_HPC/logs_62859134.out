@@ -1,0 +1,17 @@
+==============================================================================
+test4_v2  |  Lagrangian NIGP  |  2026-11-24 14:50:11
+Julia 1.12.2, threads = 4, BLAS threads = 1
+master seed = 20261124, chains = 4, total MCMC draws = 10000000
+==============================================================================
+NIGP fixed point: 13 iterations, converged = true, |db| = 3.535e-06
+MCMC: 4 chains x 2500000 draws (burn-in 250000 each), stored 5000 pooled draws, 934.9 s
+MCMC acceptance rates: 22.6%, 22.0%, 22.2%, 22.5%
+Diagnostics on thinned draws: max split-Rhat = 1.002, min ESS = 2860.8 (of 5000 stored)
+
+Method         RMSE mean-MC      max|Dsigma|          mean KL    2s coverage
+----------------------------------------------------------------------------
+Zring          0.000000e+00     0.000000e+00     0.000000e+00          1.000
+NIGP S         8.202069e-01     3.133510e-01     2.165803e+00          0.478
+GP             2.438504e+00     9.335820e-01     3.810567e+01          0.182
+
+Done in 961.3 s. Output written to /rds/homes/o/offenc/NIGP/Test4_multithread_safe

@@ -1,0 +1,28 @@
++--------------------------------------------------------------------------+
+| Job on the BlueBEAR cluster:
+| Starting at Tue Nov 24 14:49:35 2026 for offenc(931688)
+| Identity jobid 62859134 jobname nigp_mcmc
+| Running against project offenc-gni-ml and in partition sapphire-shared
+| Requested cpu=4,mem=8G,node=1,billing=4 - 2-00:00:00 walltime
+| Allocated cpu=4,mem=8G,node=1,billing=4
+| Assigned to nodes bear-pg0202u29b
+| Command /rds/homes/o/offenc/NIGP/Test4_multithread_safe.sh
+| WorkDir /rds/homes/o/offenc/NIGP
++--------------------------------------------------------------------------+
++--------------------------------------------------------------------------+
+| Finished at Tue Nov 24 15:06:14 2026 for offenc(931688) on the BlueBEAR Cluster
+| Required (01:02:24 cputime, 836403K memory used) - 00:16:42 walltime
+| JobState COMPLETING - Reason None
+| Exitcode 0:0
++--------------------------------------------------------------------------+
+Job efficiency stats from seff for Job ID: 62859134
+Cluster: paddington
+User/Group: offenc/users
+State: COMPLETED (exit code 0)
+Nodes: 1
+Cores per node: 4
+CPU Utilized: 01:02:24
+CPU Efficiency: 93.41% of 01:06:48 core-walltime
+Job Wall-clock time: 00:16:42
+Memory Utilized: 816.80 MB
+Memory Efficiency: 9.97% of 8.00 GB (8.00 GB/node)

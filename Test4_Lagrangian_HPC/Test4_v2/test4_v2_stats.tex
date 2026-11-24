@@ -1,0 +1,12 @@
+\begin{table}
+	\centering
+	\begin{tabular}{lcccc}
+		\toprule
+		Method & \makecell{RMSE \\ mean--MC} & $\max |\Delta\sigma|$ & $\overline{\KL}(\mathring{Z}|| \cdot)$ & \makecell{$2\sigma$ coverage \\ of $\mu_{\mathring{Z}}$} \\
+		\midrule
+		$\mathring{Z}$ & $0$ & $0$ & $0$ & $1.000$ \\
+		NIGP $S$ & $8.202 \times 10^{-1}$ & $3.134 \times 10^{-1}$ & $2.166 \times 10^{0}$ & $0.478$ \\
+		GP & $2.439 \times 10^{0}$ & $9.336 \times 10^{-1}$ & $3.811 \times 10^{1}$ & $0.182$ \\
+		\bottomrule
+	\end{tabular}\caption{Experiment of \cref{fig:test4}. Energy $H(q,\dot q)$ compared on a $35\times 35$ grid on $[-3,3]\times[-3,3]$ (reference: MCMC $\mathring{Z}$, 10000000 samples). RMSE of means, max.\ difference in standard deviation, mean KL divergence bound \eqref{eq:KLReportAv}, and fraction of grid points with $|\mu_{\mathring{Z}}-\mu| \le 2\sigma$. (No canonical true Lagrangian exists due to non-identifiability, hence no RMSE against a ground truth is reported.)}\label{tab:StatsTest4}
+\end{table}
