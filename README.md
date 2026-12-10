@@ -4,7 +4,8 @@ Accompanying source code for the article
 	Christian Offen
 	Gaussian processes with general linear observations at noisy inputs
 	Status: submitted to journal
-
+	
+Preprint: <a href="https://arxiv.org/abs/2612.08183">arXiv:2612.08183</a>
 <a href="https://arxiv.org/a/offen_c_1.html">ArXiv author page</a>
 
 # How to cite
