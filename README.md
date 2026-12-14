@@ -9,7 +9,7 @@ Preprint: <a href="https://arxiv.org/abs/2612.08183">arXiv:2612.08183</a>
 <a href="https://arxiv.org/a/offen_c_1.html">ArXiv author page</a>
 
 # How to cite
-Please cite the preprint and, once published, the journal article. 
+Please cite the preprint and, once published, the journal article. For citing the code, please cite <a href="https://doi.org/10.5281/zenodo.25188321">the zenodo record</a>.
 
 # Files
 	
