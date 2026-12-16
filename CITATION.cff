@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as follows."
+title: "Gaussian processes with general linear observations at noisy inputs: analysis and physics-informed applications"
+authors:
+  - family-names: Offen
+    given-names: Christian
+    orcid: "https://orcid.org/0000-0002-5940-8057"
+date-released: 2026
+url: "https://arxiv.org/abs/2612.08183"
+identifiers:
+  - type: other
+    value: "arXiv:2612.08183"
+preferred-citation:
+  type: article
+  title: "Gaussian processes with general linear observations at noisy inputs: analysis and physics-informed applications"
+  authors:
+    - family-names: Offen
+      given-names: Christian
+      orcid: "https://orcid.org/0000-0002-5940-8057"
+  journal: arXiv
+  year: 2026
+  volume: "arXiv:2612.08183"
+  url: "https://arxiv.org/abs/2612.08183"
